@@ -1,1 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>KYVORA — Imagine Beyond</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#080808;
+  --panel:#111111;
+  --panel2:#181818;
+  --text:#f5f5f5;
+  --muted:#929292;
+  --line:#292929;
+  --white:#ffffff;
+  --black:#080808;
+  --radius:18px;
+}
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+html {
+  scroll-behavior:smooth;
+}
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+  overflow-x:hidden;
+  transition:background .3s,color .3s;
+}
+body.light {
+  --bg:#f4f4f4;
+  --panel:#ffffff;
+  --panel2:#eaeaea;
+  --text:#111111;
+  --muted:#666666;
+  --line:#d7d7d7;
+  --white:#111111;
+  --black:#ffffff;
+}
+button,input,textarea,select {
+  font:inherit;
+}
+button {
+  cursor:pointer;
+}
+a {
+  color:inherit;
+  text-decoration:none;
+}
+header {
+  position:sticky;
+  top:0;
+  z-index:50;
+  height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 7%;
+  background:rgba(8,8,8,.88);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+}
+body.light header {
+  background:rgba(255,255,255,.88);
+}
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:22px;
+  font-weight:900;
+  letter-spacing:3px;
+}
+.logo {
+  width:38px;
+  height:38px;
+  border:1px solid var(--text);
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  animation:logoSpin 8s linear infinite;
+}
+.logo span {
+  font-size:23px;
+  font-weight:900;
+}
+@keyframes logoSpin {
+  0% {transform:rotate(0deg)}
+  100% {transform:rotate(360deg)}
+}
+nav {
+  display:flex;
+  gap:27px;
+  align-items:center;
+}
+nav a {
+  font-size:12px;
+  color:var(--muted);
+  font-weight:700;
+  letter-spacing:1px;
+  transition:.2s;
+}
+nav a:hover {
+  color:var(--text);
+}
+.header-actions {
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+.icon-btn {
+  position:relative;
+  border:1px solid var(--line);
+  background:var(--panel);
+  color:var(--text);
+  border-radius:12px;
+  width:42px;
+  height:42px;
+  font-size:17px;
+}
+.unread-dot {
+  position:absolute;
+  width:8px;
+  height:8px;
+  background:#fff;
+  border-radius:50%;
+  top:7px;
+  right:7px;
+  display:none;
+}
+.primary-btn,.outline-btn {
+  padding:14px 20px;
+  border-radius:10px;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1px;
+  border:1px solid var(--text);
+  transition:.25s;
+}
+.primary-btn {
+  background:var(--text);
+  color:var(--bg);
+}
+.outline-btn {
+  background:transparent;
+  color:var(--text);
+}
+.primary-btn:hover,.outline-btn:hover {
+  transform:translateY(-3px);
+}
+.menu-btn {
+  display:none;
+}
+.hero {
+  min-height:650px;
+  padding:110px 8% 90px;
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  align-items:center;
+  gap:50px;
+  overflow:hidden;
+}
+.eyebrow {
+  color:var(--muted);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:3px;
+  margin-bottom:25px;
+}
+.hero h1 {
+  font-size:clamp(58px,9vw,112px);
+  line-height:.9;
+  letter-spacing:-8px;
+  font-weight:900;
+}
+.hero h1 span {
+  display:block;
+  color:transparent;
+  -webkit-text-stroke:1px var(--text);
+}
+.hero-description {
+  max-width:470px;
+  color:var(--muted);
+  line-height:1.8;
+  margin:28px 0;
+  font-size:14px;
+}
+.hero-buttons {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.hero-art {
+  height:430px;
+  display:grid;
+  place-items:center;
+  position:relative;
+}
+.orbit {
+  width:300px;
+  height:300px;
+  border:1px solid var(--line);
+  border-radius:50%;
+  position:absolute;
+  animation:orbit 18s linear infinite;
+}
+.orbit:before {
+  content:"";
+  position:absolute;
+  width:12px;
+  height:12px;
+  background:var(--text);
+  border-radius:50%;
+  top:35px;
+  left:45px;
+}
+.orbit.two {
+  width:220px;
+  height:220px;
+  animation-direction:reverse;
+}
+.orbit.three {
+  width:370px;
+  height:370px;
+  opacity:.4;
+}
+@keyframes orbit {
+  to {transform:rotate(360deg)}
+}
+.hero-symbol {
+  font-size:130px;
+  font-weight:900;
+  animation:float 4s ease-in-out infinite;
+  text-shadow:0 0 45px rgba(255,255,255,.15);
+}
+@keyframes float {
+  0%,100% {transform:translateY(0) rotate(-8deg)}
+  50% {transform:translateY(-20px) rotate(8deg)}
+}
+.section {
+  padding:95px 8%;
+  border-top:1px solid var(--line);
+}
+.section-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:20px;
+  margin-bottom:40px;
+}
+.section-heading h2 {
+  font-size:clamp(35px,5vw,58px);
+  letter-spacing:-3px;
+}
+.section-heading p {
+  color:var(--muted);
+  font-size:13px;
+  max-width:340px;
+  line-height:1.7;
+}
+.ecosystem {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+.eco-card {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:30px;
+  min-height:205px;
+  transition:.3s;
+}
+.eco-card:hover {
+  transform:translateY(-6px);
+  border-color:var(--muted);
+}
+.eco-icon {
+  font-size:25px;
+  margin-bottom:28px;
+}
+.eco-card h3 {
+  font-size:17px;
+  margin-bottom:10px;
+}
+.eco-card p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
+}
+.studio-layout {
+  display:grid;
+  grid-template-columns:310px 1fr;
+  gap:18px;
+}
+.control-panel,.viewport {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+}
+.control-panel {
+  padding:22px;
+}
+.control-panel h3 {
+  font-size:14px;
+  margin-bottom:22px;
+}
+.control-group {
+  margin-bottom:20px;
+}
+.control-group label {
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.5px;
+  margin-bottom:9px;
+}
+.control-group input,.control-group select,
+.modal input,.modal textarea {
+  width:100%;
+  background:var(--bg);
+  color:var(--text);
+  border:1px solid var(--line);
+  border-radius:9px;
+  padding:12px;
+  outline:none;
+}
+.control-group input[type="range"] {
+  padding:0;
+  accent-color:var(--text);
+}
+.control-buttons {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+.control-buttons button {
+  padding:11px 7px;
+  background:var(--panel2);
+  color:var(--text);
+  border:1px solid var(--line);
+  border-radius:8px;
+  font-size:10px;
+  font-weight:800;
+}
+.viewport {
+  min-height:490px;
+  position:relative;
+  overflow:hidden;
+  background:radial-gradient(circle at center,#202020 0%,#0b0b0b 70%);
+}
+#kv-canvas {
+  width:100%;
+  height:100%;
+  min-height:490px;
+}
+.viewport-label {
+  position:absolute;
+  left:18px;
+  top:18px;
+  color:#aaa;
+  font-size:10px;
+  letter-spacing:2px;
+  pointer-events:none;
+}
+.viewport-help {
+  position:absolute;
+  bottom:17px;
+  left:18px;
+  color:#aaa;
+  font-size:10px;
+  pointer-events:none;
+}
+.project-bar {
+  display:flex;
+  gap:10px;
+  margin-top:15px;
+}
+.project-bar input {
+  flex:1;
+  min-width:0;
+  background:var(--bg);
+  color:var(--text);
+  border:1px solid var(--line);
+  padding:13px;
+  border-radius:9px;
+}
+.project-list {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+.project-card {
+  padding:20px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:13px;
+}
+.project-card h4 {
+  margin-bottom:8px;
+}
+.project-card p {
+  color:var(--muted);
+  font-size:11px;
+  margin-bottom:15px;
+}
+.project-card button {
+  background:transparent;
+  border:1px solid var(--line);
+  color:var(--text);
+  padding:8px 12px;
+  border-radius:7px;
+  font-size:10px;
+}
+footer {
+  padding:40px 8%;
+  border-top:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:1px;
+}
+.modal-backdrop {
+  position:fixed;
+  inset:0;
+  z-index:100;
+  background:rgba(0,0,0,.75);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.modal-backdrop.show {
+  display:flex;
+}
+.modal {
+  width:min(470px,100%);
+  max-height:85vh;
+  overflow:auto;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:27px;
+  position:relative;
+}
+.modal-close {
+  position:absolute;
+  top:17px;
+  right:17px;
+  background:transparent;
+  color:var(--text);
+  border:0;
+  font-size:22px;
+}
+.modal h2 {
+  font-size:26px;
+  margin:15px 0 8px;
+}
+.modal p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
+  margin-bottom:20px;
+}
+.modal .control-group {
+  margin-bottom:15px;
+}
+.modal textarea {
+  min-height:110px;
+  resize:vertical;
+}
+.modal-actions {
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  margin-top:15px;
+}
+.modal-actions button {
+  flex:1;
+}
+.announcement {
+  padding:14px;
+  border:1px solid var(--line);
+  background:var(--panel2);
+  border-radius:10px;
+  margin:10px 0;
+  animation:appear .4s ease;
+}
+.announcement strong {
+  display:block;
+  margin-bottom:6px;
+  font-size:13px;
+}
+.announcement small {
+  color:var(--muted);
+  font-size:10px;
+}
+@keyframes appear {
+  from {opacity:0;transform:translateY(12px)}
+  to {opacity:1;transform:translateY(0)}
+}
+#toast {
+  position:fixed;
+  bottom:25px;
+  left:50%;
+  transform:translate(-50%,20px);
+  background:var(--text);
+  color:var(--bg);
+  padding:13px 20px;
+  border-radius:9px;
+  font-size:12px;
+  font-weight:700;
+  opacity:0;
+  pointer-events:none;
+  transition:.3s;
+  z-index:200;
+}
+#toast.show {
+  opacity:1;
+  transform:translate(-50%,0);
+}
+.hidden {
+  display:none!important;
+}
+@media(max-width:900px) {
+  header {padding:0 5%}
+  nav {gap:13px}
+  .hero {padding-left:6%;padding-right:6%}
+  .studio-layout {grid-template-columns:1fr}
+  .ecosystem {grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px) {
+  header {height:65px}
+  nav {
+    display:none;
+    position:absolute;
+    top:65px;
+    left:0;
+    right:0;
+    background:var(--panel);
+    padding:25px;
+    flex-direction:column;
+    align-items:flex-start;
+    border-bottom:1px solid var(--line);
+  }
+  nav.open {display:flex}
+  .menu-btn {display:block}
+  .brand {font-size:17px}
+  .hero {
+    grid-template-columns:1fr;
+    padding-top:75px;
+    gap:5px;
+  }
+  .hero h1 {letter-spacing:-5px}
+  .hero-art {height:300px}
+  .hero-symbol {font-size:100px}
+  .orbit.three {width:280px;height:280px}
+  .orbit {width:230px;height:230px}
+  .orbit.two {width:170px;height:170px}
+  .section {padding:65px 6%}
+  .section-heading {display:block}
+  .section-heading p {margin-top:12px}
+  .ecosystem {grid-template-columns:1fr}
+  .project-list {grid-template-columns:1fr}
+  .project-bar {flex-direction:column}
+  footer {gap:15px;flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+<header>
+  <a class="brand" href="#home">
+    <div class="logo"><span>K</span></div>
+    KYVORA
+  </a>
+
+  <nav id="mainNav">
+    <a href="#home">HOME</a>
+    <a href="#ecosystem">ECOSYSTEM</a>
+    <a href="#create">CREATE</a>
+    <a href="#projects">PROJECTS</a>
+  </nav>
+
+  <div class="header-actions">
+    <button class="icon-btn" onclick="openModal('notificationsModal')" title="Notifications">
+      ♧<span class="unread-dot" id="unreadDot"></span>
+    </button>
+    <button class="icon-btn" onclick="openModal('settingsModal')" title="Settings">⚙</button>
+    <button class="outline-btn" id="accountButton" onclick="openModal('accountModal')">SIGN IN</button>
+    <button class="icon-btn menu-btn" onclick="toggleMenu()">☰</button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div>
+    <div class="eyebrow">A NEW GENERATION OF CREATION / 001</div>
+    <h1>IMAGINE <span>BEYOND.</span></h1>
+    <p class="hero-description">
+      Welcome to KYVORA. Explore ideas, create interactive 3D concepts
+      and bring your imagination into a workspace built for what comes next.
+    </p>
+    <div class="hero-buttons">
+      <a class="primary-btn" href="#create">ENTER THE STUDIO ↗</a>
+      <a class="outline-btn" href="#ecosystem">EXPLORE KYVORA</a>
+    </div>
+  </div>
+  <div class="hero-art">
+    <div class="orbit three"></div>
+    <div class="orbit"></div>
+    <div class="orbit two"></div>
+    <div class="hero-symbol">K</div>
+  </div>
+</section>
+
+<section class="section" id="ecosystem">
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow">01 / THE ECOSYSTEM</div>
+      <h2>Beyond ordinary.</h2>
+    </div>
+    <p>One platform. Endless possibilities. Discover the world of KYVORA.</p>
+  </div>
+
+  <div class="ecosystem">
+    <article class="eco-card">
+      <div class="eco-icon">◇</div>
+      <h3>KYVORA CREATE</h3>
+      <p>Build, adjust and explore interactive 3D concepts in your own creative studio.</p>
+    </article>
+    <article class="eco-card">
+      <div class="eco-icon">◈</div>
+      <h3>KYVORA AI</h3>
+      <p>A future intelligent assistant space for developing ideas and exploring possibilities.</p>
+    </article>
+    <article class="eco-card">
+      <div class="eco-icon">▣</div>
+      <h3>PROJECT LAB</h3>
+      <p>Keep your creations organised and return to your work whenever you sign in.</p>
+    </article>
+    <article class="eco-card">
+      <div class="eco-icon">◎</div>
+      <h3>KYVORA WORLD</h3>
+      <p>A place to discover concepts, inventions and creative technology.</p>
+    </article>
+    <article class="eco-card">
+      <div class="eco-icon">⌘</div>
+      <h3>KYVORA ACADEMY</h3>
+      <p>Explore engineering, technology, design and the skills of tomorrow.</p>
+    </article>
+    <article class="eco-card">
+      <div class="eco-icon">✳</div>
+      <h3>FUTURE LAB</h3>
+      <p>Turn ambitious ideas into plans, experiments and prototypes.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="create">
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow">02 / KYVORA CREATE</div>
+      <h2>Your imagination.<br>Your workspace.</h2>
+    </div>
+    <p>Build and customise a 3D concept using the tools in your studio.</p>
+  </div>
+
+  <div class="studio-layout">
+    <aside class="control-panel">
+      <h3>OBJECT CONTROLS</h3>
+
+      <div class="control-group">
+        <label for="objectType">CHOOSE OBJECT</label>
+        <select id="objectType" onchange="changeObject()">
+          <option value="crystal">Crystal</option>
+          <option value="cube">Cube</option>
+          <option value="sphere">Sphere</option>
+          <option value="robot">Robot concept</option>
+          <option value="rocket">Rocket concept</option>
+          <option value="vehicle">Vehicle concept</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="objectColor">OBJECT COLOUR</label>
+        <input type="color" id="objectColor" value="#eeeeee" oninput="updateObject()">
+      </div>
+
+      <div class="control-group">
+        <label for="objectScale">SIZE <span id="scaleValue">1.0</span></label>
+        <input type="range" id="objectScale" min=".3" max="2.5" step=".1" value="1" oninput="updateObject()">
+      </div>
+
+      <div class="control-group">
+        <label for="objectRotation">ROTATION <span id="rotationValue">0°</span></label>
+        <input type="range" id="objectRotation" min="0" max="360" value="0" oninput="updateObject()">
+      </div>
+
+      <div class="control-group">
+        <label for="objectHeight">HEIGHT / POSITION <span id="heightValue">0</span></label>
+        <input type="range" id="objectHeight" min="-3" max="3" step=".1" value="0" oninput="updateObject()">
+      </div>
+
+      <div class="control-buttons">
+        <button onclick="duplicateObject()">DUPLICATE</button>
+        <button onclick="deleteObject()">DELETE</button>
+        <button onclick="resetObject()">RESET</button>
+        <button onclick="toggleWireframe()">WIREFRAME</button>
+      </div>
+    </aside>
+
+    <div class="viewport">
+      <div class="viewport-label">KYVORA / INTERACTIVE 3D VIEWPORT</div>
+      <div id="kv-canvas"></div>
+      <div class="viewport-help">DRAG TO ROTATE · SCROLL TO ZOOM</div>
+    </div>
+  </div>
+
+  <div class="project-bar">
+    <input id="projectName" placeholder="PROJECT NAME">
+    <button class="primary-btn" onclick="saveProject()">SAVE PROJECT ↗</button>
+  </div>
+</section>
+
+<section class="section" id="projects">
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow">03 / PERSONAL WORKSPACE</div>
+      <h2>Your projects.</h2>
+    </div>
+    <p>Sign in to sync projects across devices.</p>
+  </div>
+  <div class="project-list" id="projectList">
+    <div class="project-card">
+      <h4>Your workspace is ready</h4>
+      <p>Sign in and save your first 3D creation.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div>KYVORA. IMAGINE BEYOND.</div>
+  <div>© 2026 KYVORA — ALL RIGHTS RESERVED</div>
+</footer>
+
+<div id="toast"></div>
